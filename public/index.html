@@ -1952,7 +1952,9 @@
     return s;
   }
 
-  function isAdmin(){ return !!(state.user && ADMIN_EMAILS.indexOf(emailKey(state.user.email)) >= 0); }
+  // Ім'я «ТЕСТ» дає той самий демо-доступ: для перевірки платформи підрядниками.
+  function isTester(){ return !!(state.user && String(state.user.name || "").trim().toUpperCase() === "ТЕСТ"); }
+  function isAdmin(){ return isTester() || !!(state.user && ADMIN_EMAILS.indexOf(emailKey(state.user.email)) >= 0); }
   // Режим демонстрації без обмежень: адмін, поки не ввімкнено «як у новачка».
   function adminFree(){ return isAdmin() && !state.demoLocks; }
 
